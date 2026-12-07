@@ -1,0 +1,61 @@
+{
+  "name": "SoloForge OS — Hands-Free Content, Lead & Monetization Autopilot",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "name": "Every 6 Hours Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/autopilot/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"config\":{\"niche\":\"One-Person AI Automation\",\"tone\":\"direct-roi\"}}"
+      },
+      "name": "Run SoloForge Autopilot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "content": "New SoloForge Cycle #{{$json.cycle}} Ready!\nAngle: {{$json.angle}}\n\nYouTube Script:\n{{$json.assets.youtube}}"
+      },
+      "name": "Dispatch to Discord / Slack",
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [740, 220]
+    },
+    {
+      "parameters": {
+        "subject": "SoloForge Daily Distribution Bundle #{{$json.cycle}}",
+        "text": "={{$json.assets.social}}\n\n---\n\n{{$json.assets.email}}"
+      },
+      "name": "Send Distribution Digest Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [740, 380]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours Trigger": {
+      "main": [[{ "node": "Run SoloForge Autopilot", "type": "main", "index": 0 }]]
+    },
+    "Run SoloForge Autopilot": {
+      "main": [
+        [
+          { "node": "Dispatch to Discord / Slack", "type": "main", "index": 0 },
+          { "node": "Send Distribution Digest Email", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}
