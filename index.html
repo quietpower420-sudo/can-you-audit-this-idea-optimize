@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoloForge OS — Autonomous One-Person Business Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">SF</div>
+        <div>
+          SoloForge OS
+          <span class="muted" style="font-size:0.75rem;font-weight:400;margin-left:0.35rem;">v1.0 • Beyond Sollo.ai</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="home">Overview</button>
+        <button class="nav-btn" data-view="autopilot">Autopilot Engine</button>
+        <button class="nav-btn" data-view="monetize">Monetization Hub</button>
+        <button class="nav-btn" data-view="audit">Audit &amp; Scale Ladder</button>
+        <button class="nav-btn" data-view="settings">Integrations</button>
+      </nav>
+
+      <div class="status-pill" id="backend-status">
+        <span class="dot" id="backend-dot"></span>
+        <span id="backend-label">Browser Mode</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <span class="badge">Autonomous One-Person Business OS</span>
+          <h1>Turn One Operator Into a 24/7 Content, Lead &amp; Revenue Machine.</h1>
+          <p class="lead">
+            Inspired by Dave Nick’s <em>One Person Business</em> &amp; <em>Sollo.ai</em> — rebuilt around what actually makes money fast:
+            a closed-loop <strong>Trend → Multi-Channel Content → Webhook Dispatch → Lead Qualifier → Multi-Layer Checkout</strong> pipeline.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-jump="autopilot">Launch Hands-Free Autopilot</button>
+            <button class="btn" data-jump="monetize">Configure Monetization Stack</button>
+            <button class="btn" data-jump="audit">Read Full Sollo.ai Audit</button>
+          </div>
+        </div>
+
+        <div class="card" style="background: var(--bg);">
+          <span class="badge amber">Live Campaign Command</span>
+          <h3 id="hero-campaign-title">AI Automation Agency &amp; SaaS Funnel</h3>
+          <p class="muted" style="margin-bottom:0.85rem;">
+            Quick-start: Capture a test lead or trigger an autonomous campaign run right now.
+          </p>
+          <form id="quick-lead-form">
+            <label for="ql-name">Lead / Prospect Name</label>
+            <input id="ql-name" type="text" placeholder="e.g. Alex Rivera (Coach)" required />
+            <label for="ql-email">Email or Handle</label>
+            <input id="ql-email" type="text" placeholder="alex@creatorstudio.io" required />
+            <label for="ql-niche">Business Pain Point</label>
+            <input id="ql-niche" type="text" placeholder="Needs faceless YouTube + lead follow-up" required />
+            <button type="submit" class="btn btn-primary" style="width:100%;">Score Lead &amp; Generate Pitch</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="stat-label">Autopilot Cycles Run</div>
+          <div class="stat-val" id="stat-runs">0</div>
+          <div class="stat-sub">Content + outreach bundles</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Pipeline Leads</div>
+          <div class="stat-val" id="stat-leads">0</div>
+          <div class="stat-sub" id="stat-qualified">0 high-fit (ICP &ge; 75)</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Projected Monthly Offer Mix</div>
+          <div class="stat-val" id="stat-mrr-proj">$3,940</div>
+          <div class="stat-sub">SaaS + DFY + Blueprints + Affiliates</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Current Scale Tier</div>
+          <div class="stat-val" id="stat-tier">Tier 0</div>
+          <div class="stat-sub" id="stat-tier-sub">Cash-now validation mode</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">Fix #1 vs Sollo.ai</span>
+          <h3>No 30-Tool Bloat</h3>
+          <p class="muted">
+            Instead of thin wrappers that churn in 30 days, SoloForge focuses on one revenue wedge:
+            generating traffic assets that feed directly into your lead qualifier and checkout links.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge blue">Fix #2: Automate the Automation</span>
+          <h3>Headless Cron + Webhook Bus</h3>
+          <p class="muted">
+            Run cycles in the browser or headless via <code>node automation/autopilot.mjs --daemon</code>.
+            Dispatches structured JSON directly to n8n, Make, Zapier, Discord, or Slack.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge amber">Fix #3: Day-1 Cash Flow</span>
+          <h3>4-Layer Monetization</h3>
+          <p class="muted">
+            Don’t wait for 1,000 SaaS subscribers. Monetize immediately with DFY setups ($497+),
+            Digital Workflow Packs ($39), SaaS + Credits ($29–$199/mo), and 30% recurring affiliates.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: AUTOPILOT ENGINE ==================== -->
+    <section id="view-autopilot" class="view">
+      <div class="alert alert-ok" id="autopilot-banner">
+        <strong>Hands-Free Engine Ready:</strong> Configure your niche &amp; offer once, then click <em>Run Full Autopilot Cycle</em> or turn on the browser scheduler. For 24/7 headless background execution, run <code>node automation/autopilot.mjs --daemon</code>.
+      </div>
+
+      <div class="pipeline-steps" id="pipeline-visual">
+        <div class="step-chip" data-step="1"><strong>1. Niche Scout</strong><div class="muted">High-intent hooks</div></div>
+        <div class="step-chip" data-step="2"><strong>2. Content Factory</strong><div class="muted">YT, X, Email, SEO</div></div>
+        <div class="step-chip" data-step="3"><strong>3. Lead Qualifier</strong><div class="muted">ICP scoring &amp; pitch</div></div>
+        <div class="step-chip" data-step="4"><strong>4. Webhook Bus</strong><div class="muted">n8n / Make / Discord</div></div>
+        <div class="step-chip" data-step="5"><strong>5. Scale Check</strong><div class="muted">Reinvestment trigger</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Campaign Blueprint Config</h2>
+          <label for="cfg-niche">Target Niche / Market</label>
+          <input id="cfg-niche" type="text" value="One-Person AI Automation & Faceless Creators" />
+
+          <label for="cfg-icp">Ideal Customer Profile (ICP)</label>
+          <input id="cfg-icp" type="text" value="Solo coaches, agency owners, and side-hustlers making $0-$10k/mo" />
+
+          <label for="cfg-offer">Core Paid Offer &amp; Price</label>
+          <input id="cfg-offer" type="text" value="SoloForge Pro ($79/mo) + Done-For-You Funnel Setup ($497)" />
+
+          <label for="cfg-cta">Destination Checkout / Lead URL</label>
+          <input id="cfg-cta" type="text" value="https://your-checkout-link.com/pro" />
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <label for="cfg-tone">Voice / Style</label>
+              <select id="cfg-tone">
+                <option value="direct-roi">Direct ROI &amp; Proof-Driven</option>
+                <option value="dave-nick">Faceless YouTube Storyteller</option>
+                <option value="b2b-consultant">B2B Automation Consultant</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-interval">Browser Auto-Scheduler</label>
+              <select id="cfg-interval">
+                <option value="0">Manual / Off</option>
+                <option value="60">Every 60 seconds (Demo)</option>
+                <option value="900">Every 15 minutes</option>
+                <option value="3600">Every 1 hour</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:0.5rem;">
+            <button class="btn btn-primary" id="btn-run-autopilot">Run Full Autopilot Cycle</button>
+            <button class="btn" id="btn-dispatch-webhook">Dispatch Latest to Webhook</button>
+            <button class="btn" id="btn-export-bundle">Download JSON/MD Bundle</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Generated Multi-Channel Assets</h2>
+          <div class="subtabs" id="asset-tabs">
+            <button class="subtab active" data-asset="youtube">YouTube Faceless Script</button>
+            <button class="subtab" data-asset="social">X / LinkedIn Thread</button>
+            <button class="subtab" data-asset="email">Cold Outreach &amp; Follow-up</button>
+            <button class="subtab" data-asset="landing">SEO Micro-Offer Copy</button>
+            <button class="subtab" data-asset="webhook">Webhook JSON</button>
+          </div>
+          <div class="output-box" id="asset-output">Click "Run Full Autopilot Cycle" to generate a synchronized YouTube script, social thread, cold outreach sequence, SEO landing copy, and webhook payload.</div>
+          <div class="btn-row" style="margin-top:0.75rem;">
+            <button class="btn btn-sm" id="btn-copy-asset">Copy Current Asset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
+          <div>
+            <h2 style="margin:0;">Autonomous CRM &amp; AI Lead Pipeline</h2>
+            <p class="muted" style="margin:0;">Leads are scored 0–100 on ICP fit, paired with an automated pitch, and tracked to payment.</p>
+          </div>
+          <button class="btn btn-sm" id="btn-seed-leads">Add Sample ICP Leads</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lead</th>
+                <th>Pain / Context</th>
+                <th>ICP Score</th>
+                <th>Stage</th>
+                <th>Recommended Action</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MONETIZATION HUB ==================== -->
+    <section id="view-monetize" class="view">
+      <div class="alert alert-warn">
+        <strong>Honest Reality Check:</strong> Checkout buttons below route to your real Stripe Payment Links, LemonSqueezy, or Gumroad URLs configured in <em>Integrations</em>. Until you paste your live payment links, clicking a plan logs a tracked checkout intent so you can test the funnel end-to-end.
+      </div>
+
+      <h2>Layer 1 &amp; 2: SaaS Tiers + Immediate Cash Offers</h2>
+      <div class="grid-3">
+        <div class="card pricing-card">
+          <div>
+            <span class="badge">Entry Recurring</span>
+            <h3>Starter Operator</h3>
+            <div class="price">$29<span>/mo</span></div>
+            <p class="muted">Replaces fragmented prompt &amp; script tools for solo beginners.</p>
+            <ul class="check-list">
+              <li>150 AI Workflow Credits / mo</li>
+              <li>YouTube + Social Content Factory</li>
+              <li>CSV / Markdown Campaign Exports</li>
+              <li>Credit Top-Up Upsells ($19 / 500 cr)</li>
+            </ul>
+          </div>
+          <button class="btn checkout-btn" data-plan="starter" data-price="29">Activate Starter ($29/mo)</button>
+        </div>
+
+        <div class="card pricing-card featured">
+          <div>
+            <span class="badge">Best Margin + Retention</span>
+            <h3>Autopilot Pro</h3>
+            <div class="price">$79<span>/mo</span></div>
+            <p class="muted">Full hands-free webhook bus, CRM scoring, &amp; auto-dispatch.</p>
+            <ul class="check-list">
+              <li>1,000 AI Workflow Credits / mo</li>
+              <li>Unlimited Webhook &amp; n8n Dispatch</li>
+              <li>AI Lead Qualifier + Cold Follow-ups</li>
+              <li>Includes Digital Blueprint Pack ($39 value)</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary checkout-btn" data-plan="pro" data-price="79">Activate Pro ($79/mo)</button>
+        </div>
+
+        <div class="card pricing-card">
+          <div>
+            <span class="badge amber">High-Ticket Cash Now</span>
+            <h3>DFY Setup + Agency License</h3>
+            <div class="price">$497<span> one-time + $199/mo</span></div>
+            <p class="muted">Fastest path to your first $2,000 before you have high traffic.</p>
+            <ul class="check-list">
+              <li>Done-For-You Funnel + n8n Install</li>
+              <li>White-Label Client Sub-Workspaces</li>
+              <li>Custom Faceless Content Pipeline</li>
+              <li>Priority Onboarding &amp; Rev-Share Option</li>
+            </ul>
+          </div>
+          <button class="btn btn-amber checkout-btn" data-plan="dfy" data-price="497">Book DFY Setup ($497)</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Layer 3: 30% Recurring Affiliate Engine</h2>
+          <p class="muted">Turn every user &amp; YouTube viewer into a commissioned distributor (Dave Nick’s core growth lever).</p>
+          <label for="aff-code">Create / Test Partner Code</label>
+          <input id="aff-code" type="text" value="SOLO30" />
+          <div class="output-box" id="aff-preview" style="min-height:auto;margin-bottom:0.85rem;"></div>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" id="btn-copy-aff">Copy Partner Link</button>
+            <button class="btn btn-sm" id="btn-sim-aff">Simulate 10 Pro Referrals (+$237/mo)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Layer 4: Unit Economics &amp; Profit Simulator</h2>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <label for="calc-starter">Starter Users ($29/mo)</label>
+              <input id="calc-starter" type="number" min="0" value="20" />
+            </div>
+            <div>
+              <label for="calc-pro">Pro Users ($79/mo)</label>
+              <input id="calc-pro" type="number" min="0" value="18" />
+            </div>
+            <div>
+              <label for="calc-dfy">DFY Setups / mo ($497)</label>
+              <input id="calc-dfy" type="number" min="0" value="3" />
+            </div>
+            <div>
+              <label for="calc-blueprints">Blueprint Packs ($39)</label>
+              <input id="calc-blueprints" type="number" min="0" value="12" />
+            </div>
+          </div>
+          <div class="alert alert-ok" id="calc-result" style="margin-top:0.5rem;margin-bottom:0;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: AUDIT & SCALE LADDER ==================== -->
+    <section id="view-audit" class="view">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <span class="badge">Critical Idea Audit</span>
+        <h2>Honest Audit: Sollo.ai vs. What Actually Prints Cash Solo</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Typical Sollo.ai Clone</th>
+                <th>Optimized SoloForge Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Product Scope</strong></td>
+                <td>30 shallow AI widgets; high API costs, high month-2 churn.</td>
+                <td>1 razor-sharp Revenue Loop (Content &rarr; Lead Score &rarr; Webhook &rarr; Checkout) + metered credits.</td>
+              </tr>
+              <tr>
+                <td><strong>Automation Depth</strong></td>
+                <td>Manual prompt-copy-paste inside a dashboard.</td>
+                <td>Headless cron daemon + n8n/Make/Zapier webhook bus + auto-export bundles.</td>
+              </tr>
+              <tr>
+                <td><strong>Day-1 Revenue</strong></td>
+                <td>Waits months for SEO/YouTube to get enough $29/mo users.</td>
+                <td>Sells $497 DFY Automation Setups &amp; $39 Blueprint Packs on Day 1 while SaaS MRR compounds.</td>
+              </tr>
+              <tr>
+                <td><strong>Distribution Moat</strong></td>
+                <td>Relies on paid ads before unit economics work.</td>
+                <td>Faceless YouTube demo loop + 30% recurring affiliate links + "Powered by" lead magnets.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.25rem;">
+        <span class="badge amber">Scale Up Once Money Starts Coming In</span>
+        <h2>Automated Reinvestment &amp; Scale-Up Ladder</h2>
+        <p class="muted">Enter your current real Monthly Revenue ($) below to see exact automated scaling actions &amp; budget splits.</p>
+        <div style="max-width:340px;">
+          <label for="scale-rev-input">Current Monthly Revenue ($ USD)</label>
+          <input id="scale-rev-input" type="number" min="0" step="100" value="500" />
+        </div>
+        <div id="scale-ladder-cards" class="grid-2" style="margin-top:0.75rem;margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <h2>30-Day Execution Sprint (Zero-Fluff)</h2>
+        <ul class="check-list">
+          <li><strong>Days 1–3 (Wire Payments &amp; Offer):</strong> Connect Stripe Payment Links + OpenAI/Gemini key + n8n/Discord webhook in Integrations. Publish 1 clear DFY + Pro offer.</li>
+          <li><strong>Days 4–10 (Outreach + Cash-Now):</strong> Use the Lead Qualifier &amp; Cold Outreach generator to send 25 targeted pitches/day to coaches, agencies, and local B2B niches. Close 1–2 DFY setups ($497–$997) for immediate cash.</li>
+          <li><strong>Days 11–20 (Faceless Content Flywheel):</strong> Run <code>autopilot.mjs --daemon</code> daily to generate YouTube Shorts/long-form scripts showing live automations. Pin affiliate + checkout links in every description.</li>
+          <li><strong>Days 21–30 (Reinvest First $1,000):</strong> Allocate 30% of net profit to micro-creator affiliate bounties, 20% to retargeting/ads on winning organic videos, and 50% kept as runway.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: INTEGRATIONS & SETTINGS ==================== -->
+    <section id="view-settings" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Connect Live APIs &amp; Webhooks</h2>
+          <p class="muted">Saved locally in your browser (and synced to <code>data/store.json</code> when the Node server is active).</p>
+
+          <label for="set-webhook">Automation Webhook URL (n8n / Make / Zapier / Discord / Slack)</label>
+          <input id="set-webhook" type="url" placeholder="https://hook.us1.make.com/..." />
+
+          <label for="set-openai">OpenAI API Key (Optional BYOK for live AI generation)</label>
+          <input id="set-openai" type="password" placeholder="sk-..." />
+
+          <label for="set-starter-url">Starter Checkout URL (Stripe / LemonSqueezy / Gumroad)</label>
+          <input id="set-starter-url" type="url" placeholder="https://buy.stripe.com/..." />
+
+          <label for="set-pro-url">Pro Checkout URL ($79/mo)</label>
+          <input id="set-pro-url" type="url" placeholder="https://buy.stripe.com/..." />
+
+          <label for="set-dfy-url">DFY Setup Checkout / Booking URL ($497)</label>
+          <input id="set-dfy-url" type="url" placeholder="https://cal.com/... or https://buy.stripe.com/..." />
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-save-settings">Save Configuration</button>
+            <button class="btn" id="btn-test-webhook">Send Test Webhook Ping</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Headless "Automate the Automation" Setup</h2>
+          <p class="muted">Run the full stack continuously on any VPS, Railway, Render, or local machine with zero npm dependencies (Node 22 built-in):</p>
+          <div class="output-box" style="margin-bottom:0.85rem;"># 1. Start full-stack web app + REST API
+node automation/server.mjs
+
+# 2. Run 1 autonomous content + webhook cycle
+node automation/autopilot.mjs --once
+
+# 3. Run 24/7 hands-free daemon (every 60 mins)
+INTERVAL_MINUTES=60 node automation/autopilot.mjs --daemon</div>
+          <p class="muted">
+            Also included: <a href="automation/n8n-workflow.json" download>n8n-workflow.json</a> — import directly into n8n to trigger RSS/Trend polling &rarr; SoloForge webhook &rarr; Notion/Email/Social posting.
+          </p>
+          <h3>Recent Execution &amp; Checkout Telemetry</h3>
+          <div class="output-box" id="logs-box" style="max-height:190px;">No runs logged yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
