@@ -250,10 +250,15 @@
     return tiers;
   }
 
-  global.SoloForgeEngine = {
+  const exported = {
     generateCampaign,
     buildDeterministicCampaign,
     scoreLead,
     computeScaleLadder
   };
+
+  global.SoloForgeEngine = exported;
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = exported;
+  }
 })(typeof window !== 'undefined' ? window : globalThis);
