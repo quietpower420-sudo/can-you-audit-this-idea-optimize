@@ -52,6 +52,30 @@
       "created_at": "2026-12-09T04:50:20.964Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "59e0c54d-21c9-4076-b384-650e4d53d80f",
+      "role": "user",
+      "content": "can I use PayPal business account",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-09T04:52:40.977Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "e058202b-0b6d-4088-95de-39d68d0ab06f",
+      "role": "agent",
+      "content": "It depends on which one you mean:\n\n### 1. For your SoloForge OS site (receiving payments from customers)\n**Yes.** In [js/app.js](file:///home/agent/workspace/js/app.js#L544-L569), the checkout buttons simply open any `http`/`https` link you configure—there is no Stripe-only integration required.\n\nYou can create **PayPal Payment Links** or **PayPal Subscription Links** in your PayPal Business account (for Starter, Pro, and DFY Setup) and paste them into:\n* The **Integrations** tab in the app UI (Starter / Pro / DFY Checkout URL fields in [index.html](file:///home/agent/workspace/index.html#L390-L398)), or\n* `CHECKOUT_STARTER_URL`, `CHECKOUT_PRO_URL`, and `CHECKOUT_DFY_URL` in your `.env` file (see [.env.example](file:///home/agent/workspace/.env.example#L8-L13)).\n\n*(Note: If you also want PayPal to notify your workflow after a payment succeeds, you'd connect PayPal webhooks or IPN to n8n/Make/Zapier separately, since SoloForge currently only redirects to the checkout URL.)*\n\n### 2. For paying this app's subscription\nI can't see the billing/checkout page for this platform, so I can't confirm whether it accepts PayPal directly—you'll need to check the payment options shown on your subscription/billing screen (if it uses PayPal or a PayPal Business debit card, that's where it will appear).",
+      "status": "completed",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "59e0c54d-21c9-4076-b384-650e4d53d80f",
+      "created_at": "2026-12-09T04:52:51.066Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
