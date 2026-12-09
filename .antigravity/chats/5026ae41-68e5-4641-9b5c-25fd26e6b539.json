@@ -220,6 +220,18 @@
       "created_at": "2026-12-09T08:21:26.042Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "0fe0972f-8ccc-46f5-b5d0-b3c882447252",
+      "role": "agent",
+      "content": "(empty response)",
+      "status": "completed",
+      "model": "auto",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "7053b99a-03cb-42db-8d66-472699d31420",
+      "created_at": "2026-12-09T10:21:27.056Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
