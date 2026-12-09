@@ -8,6 +8,7 @@ An optimized, revenue-first evolution of the **Sollo.ai / Dave Nick "One Person 
 - `automation/server.mjs` — Zero-dependency Node 22 HTTP + REST API server (`/api/health`, `/api/autopilot/run`, `/api/leads`, `/api/webhook/dispatch`, `/api/checkout-intent`).
 - `automation/autopilot.mjs` — Headless CLI & 24/7 daemon runner (`--once` or `--daemon`) that writes JSON + Markdown campaign bundles to `output/` and dispatches webhooks automatically.
 - `automation/n8n-workflow.json` — Importable n8n blueprint to connect SoloForge OS to Discord, Slack, Email, or social schedulers.
+- `automation/generate-pdf.mjs` & `SoloForge-OS-Blueprint.pdf` — Zero-dependency PDF generator and complete single-file PDF containing the audit, monetization stack, scale ladder, campaign assets, and technical reference.
 
 ## Quick Start
 
