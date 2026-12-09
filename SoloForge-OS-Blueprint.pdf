@@ -28,7 +28,7 @@ BT /F2 18.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 68.00 690.00 Tm (Turn One Operator 
 BT /F2 18.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 68.00 669.00 Tm (Revenue Machine) Tj ET
 BT /F1 10.00 Tf 0.780 0.840 0.910 rg 1 0 0 1 68.00 646.00 Tm (Optimized evolution of Dave Nick's One Person Business & Sollo.ai -- built around a closed-loop Niche ->) Tj ET
 BT /F1 10.00 Tf 0.780 0.840 0.910 rg 1 0 0 1 68.00 633.00 Tm (Content -> Webhook -> Lead Scoring -> Multi-Layer Checkout pipeline.) Tj ET
-BT /F1 8.50 Tf 0.600 0.670 0.760 rg 1 0 0 1 68.00 626.00 Tm (Generated: 2026-12-09T05:06:21.431Z  |  Zero-Dependency Node 22 + Static Web App) Tj ET
+BT /F1 8.50 Tf 0.600 0.670 0.760 rg 1 0 0 1 68.00 626.00 Tm (Generated: 2026-12-09T05:07:08.411Z  |  Zero-Dependency Node 22 + Static Web App) Tj ET
 0.965 0.973 0.984 rg 48.00 540.00 123.00 54.00 re f
 0.75 w 0.840 0.870 0.910 RG 48.00 540.00 123.00 54.00 re S
 BT /F2 7.80 Tf 0.350 0.410 0.490 rg 1 0 0 1 58.00 579.00 Tm (CORE PIPELINE) Tj ET
@@ -308,7 +308,7 @@ BT /F1 8.50 Tf 0.350 0.410 0.490 rg 1 0 0 1 354.00 762.00 Tm (Complete Audit, Mo
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 718.90 Tm ({) Tj ET
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 708.10 Tm ("event": "soloforge.autopilot.cycle_completed",) Tj ET
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 697.30 Tm ("version": "1.0",) Tj ET
-BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 686.50 Tm ("generatedAt": "2026-12-09T05:06:21.430Z",) Tj ET
+BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 686.50 Tm ("generatedAt": "2026-12-09T05:07:08.411Z",) Tj ET
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 675.70 Tm ("cycle": 1,) Tj ET
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 664.90 Tm ("config": {) Tj ET
 BT /F3 8.10 Tf 0.090 0.110 0.150 rg 1 0 0 1 60.00 654.10 Tm ("niche": "One-Person AI Automation & Faceless Creators",) Tj ET
