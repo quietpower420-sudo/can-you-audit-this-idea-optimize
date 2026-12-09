@@ -9,16 +9,16 @@
       niche: 'One-Person AI Automation & Faceless Creators',
       icp: 'Solo coaches, agency owners, and side-hustlers making $0-$10k/mo',
       offer: 'SoloForge Pro ($79/mo) + Done-For-You Funnel Setup ($497)',
-      cta: 'https://your-checkout-link.com/pro',
+      cta: 'https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ',
       tone: 'direct-roi',
       intervalSeconds: 0
     },
     settings: {
       webhookUrl: '',
       openaiKey: '',
-      starterUrl: '',
-      proUrl: '',
-      dfyUrl: ''
+      starterUrl: 'https://www.paypal.com/ncp/payment/PLB-N2VWUD4DWTGE',
+      proUrl: 'https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ',
+      dfyUrl: 'https://www.paypal.com/ncp/payment/PLB-PLY4C4BUFB68'
     },
     runs: [],
     leads: [
@@ -52,6 +52,24 @@
   let currentAssetTab = 'youtube';
   let schedulerTimer = null;
 
+  function mergeNonEmptySettings(base, incoming) {
+    const merged = { ...base };
+    if (!incoming) return merged;
+    for (const [key, val] of Object.entries(incoming)) {
+      if (typeof val === 'string' && !val.trim() && base[key]) continue;
+      merged[key] = val;
+    }
+    return merged;
+  }
+
+  function mergeConfig(base, incoming) {
+    const merged = { ...base, ...(incoming || {}) };
+    if (!merged.cta || merged.cta === 'https://your-checkout-link.com/pro') {
+      merged.cta = base.cta;
+    }
+    return merged;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -60,8 +78,8 @@
       return {
         ...structuredClone(defaultState),
         ...parsed,
-        config: { ...defaultState.config, ...(parsed.config || {}) },
-        settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        config: mergeConfig(defaultState.config, parsed.config),
+        settings: mergeNonEmptySettings(defaultState.settings, parsed.settings)
       };
     } catch {
       return structuredClone(defaultState);
@@ -119,8 +137,8 @@
         state.leads = remote.leads.length ? remote.leads : state.leads;
         state.runs = remote.runs && remote.runs.length ? remote.runs : state.runs;
         state.logs = remote.logs && remote.logs.length ? remote.logs : state.logs;
-        if (remote.config) state.config = { ...state.config, ...remote.config };
-        if (remote.settings) state.settings = { ...state.settings, ...remote.settings };
+        if (remote.config) state.config = mergeConfig(state.config, remote.config);
+        if (remote.settings) state.settings = mergeNonEmptySettings(state.settings, remote.settings);
         saveState();
         renderAll();
       }
@@ -442,12 +460,31 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getCheckoutUrl(plan) {
+    const urlMap = {
+      starter: state.settings.starterUrl,
+      pro: state.settings.proUrl,
+      dfy: state.settings.dfyUrl
+    };
+    return (urlMap[plan] || '').trim();
+  }
+
+  function renderCheckoutButtons() {
+    document.querySelectorAll('.checkout-btn').forEach((btn) => {
+      const target = getCheckoutUrl(btn.dataset.plan);
+      if (btn.tagName === 'A') {
+        btn.href = target && target.startsWith('http') ? target : '#settings';
+      }
+    });
+  }
+
   function renderAll() {
     populateInputs();
     renderStats();
     renderLatestAsset();
     renderLeads();
     renderLogs();
+    renderCheckoutButtons();
     updateCalculator();
     updateAffiliatePreview();
     renderScaleLadder();
