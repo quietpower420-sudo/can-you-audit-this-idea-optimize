@@ -28,6 +28,18 @@
       "created_at": "2026-12-09T06:59:24.288Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "6b4ce805-5019-40ad-a9ed-9a310de79a56",
+      "role": "user",
+      "content": "https://www.paypal.com/ncp/payment/PLB-N2VWUD4DWTGE, https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ. https://www.paypal.com/ncp/payment/PLB-PLY4C4BUFB68 here is my lins",
+      "status": "pending",
+      "model": "auto",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-09T10:11:30.047Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
