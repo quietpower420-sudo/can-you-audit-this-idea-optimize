@@ -196,6 +196,30 @@
       "created_at": "2026-12-09T08:20:44.323Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "bcdd4afd-5cd7-4e7f-b8a4-159fb74b8c07",
+      "role": "user",
+      "content": "no how to connect PayPal",
+      "status": "pending",
+      "model": "auto",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-09T08:21:07.490Z",
+      "sender": "ios",
+      "is_cancelled": false
+    },
+    {
+      "id": "bdcb6b35-856c-4957-82d9-14d95907b896",
+      "role": "agent",
+      "content": "You can hook up **PayPal** using the exact same checkout boxes! Even though the boxes say Stripe, they work with **any `https://` PayPal link**.\n\nHere are the baby steps:\n\n---\n\n### Step 1: Make your 3 PayPal links\n1. Log into your **PayPal** account (on PayPal.com or the PayPal Business app).\n2. Go to **Pay & Get Paid** → **Payment Links and Buttons** (or **Sell Online** → **Pay Links & Buttons**).\n   *(Note: for the $29/mo and $79/mo plans, make **Subscription** links if you want monthly billing, or regular payment links if you want one-time payments. For the $497 DFY Setup, a regular payment link or `https://paypal.me/YourName/497` works!)*\n3. Create 3 links and copy them:\n   - One for **$29** (Starter)\n   - One for **$79** (Pro)\n   - One for **$497** (DFY Setup)\n\n---\n\n### Step 2: Paste them into your app\n1. Open your site: https://antigravity.luch.dev/site/0170c34a-332c-46e3-b186-a6b8ecb2ae4d/a6c7460a79eb090683b736fd/\n2. At the top, tap **Integrations**.\n3. Paste your PayPal links into these 3 boxes:\n   - **Starter Checkout URL** ← paste your `$29` PayPal link\n   - **Pro Checkout URL ($79/mo)** ← paste your `$79` PayPal link\n   - **DFY Setup Checkout / Booking URL ($497)** ← paste your `$497` PayPal link\n4. Tap the green **Save Configuration** button.\n\n---\n\n### Step 3: Test it\n1. At the top, tap **Monetization Hub**.\n2. Tap **Activate Starter ($29/mo)**, **Activate Pro ($79/mo)**, or **Book DFY Setup ($497)**.\n3. It should pop open your PayPal checkout page!\n\n---\n\n### One super important thing to know!\nWhen you paste links into **Integrations** on the website by itself (when it says **Browser Mode** at the top right), it only remembers your links **on your own phone/computer**—other people visiting the website won't see them.\n\nIf you want **everyone** who visits your site to go to your PayPal when they click those buttons:\n- Either paste your links into your `.env` file when running the Node server (`node automation/server.mjs`), **OR**\n- Just reply here and tell me your 3 PayPal links (and if you want the boxes to say PayPal instead of Stripe), and I'll put them right into the website for you!",
+      "status": "completed",
+      "model": "auto",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "bcdd4afd-5cd7-4e7f-b8a4-159fb74b8c07",
+      "created_at": "2026-12-09T08:21:26.042Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
