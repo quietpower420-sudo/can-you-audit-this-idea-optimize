@@ -28,6 +28,18 @@
       "created_at": "2026-12-07T05:50:50.139Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "49fa1e03-2142-4446-819f-362d829f193b",
+      "role": "user",
+      "content": "I won't be able to this pay this subscription after it is due on the 11th of this month until the 24th maybe sooner once I connect the rest will it continue to run without out you till I pay the bill.",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-09T04:49:58.722Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
