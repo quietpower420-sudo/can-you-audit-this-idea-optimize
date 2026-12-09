@@ -579,15 +579,10 @@
     });
 
     document.querySelectorAll('.checkout-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
         const plan = btn.dataset.plan;
         const price = btn.dataset.price;
-        const urlMap = {
-          starter: state.settings.starterUrl,
-          pro: state.settings.proUrl,
-          dfy: state.settings.dfyUrl
-        };
-        const target = urlMap[plan];
+        const target = getCheckoutUrl(plan);
         appendLog(`Checkout intent: ${plan.toUpperCase()} ($${price})`);
 
         if (backendOnline) {
@@ -599,9 +594,12 @@
         }
 
         if (target && target.startsWith('http')) {
-          window.open(target, '_blank', 'noopener,noreferrer');
+          if (btn.tagName !== 'A') {
+            window.open(target, '_blank', 'noopener,noreferrer');
+          }
         } else {
-          showToast(`Logged ${plan.toUpperCase()} ($${price}) checkout intent! Add your live Stripe link in Integrations.`);
+          e.preventDefault();
+          showToast(`Logged ${plan.toUpperCase()} ($${price}) checkout intent! Add your live payment link in Integrations.`);
         }
       });
     });
@@ -640,6 +638,7 @@
         dfyUrl: document.getElementById('set-dfy-url').value.trim()
       };
       saveState();
+      renderCheckoutButtons();
       pushConfigToBackend();
       appendLog('Updated API & checkout integrations');
       showToast('Integrations saved');

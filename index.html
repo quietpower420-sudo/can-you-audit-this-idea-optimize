@@ -147,7 +147,7 @@
           <input id="cfg-offer" type="text" value="SoloForge Pro ($79/mo) + Done-For-You Funnel Setup ($497)" />
 
           <label for="cfg-cta">Destination Checkout / Lead URL</label>
-          <input id="cfg-cta" type="text" value="https://your-checkout-link.com/pro" />
+          <input id="cfg-cta" type="text" value="https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ" />
 
           <div class="grid-2" style="margin-bottom:0;">
             <div>
@@ -220,8 +220,8 @@
 
     <!-- ==================== VIEW 3: MONETIZATION HUB ==================== -->
     <section id="view-monetize" class="view">
-      <div class="alert alert-warn">
-        <strong>Honest Reality Check:</strong> Checkout buttons below route to your real Stripe Payment Links, LemonSqueezy, or Gumroad URLs configured in <em>Integrations</em>. Until you paste your live payment links, clicking a plan logs a tracked checkout intent so you can test the funnel end-to-end.
+      <div class="alert alert-ok">
+        <strong>Live Checkout Connected:</strong> All three tiers below are wired to your PayPal payment links (editable anytime in <em>Integrations</em>). Clicking a plan logs a tracked checkout intent and opens your PayPal checkout page.
       </div>
 
       <h2>Layer 1 &amp; 2: SaaS Tiers + Immediate Cash Offers</h2>
@@ -239,7 +239,7 @@
               <li>Credit Top-Up Upsells ($19 / 500 cr)</li>
             </ul>
           </div>
-          <button class="btn checkout-btn" data-plan="starter" data-price="29">Activate Starter ($29/mo)</button>
+          <a class="btn checkout-btn" href="https://www.paypal.com/ncp/payment/PLB-N2VWUD4DWTGE" target="_blank" rel="noopener noreferrer" data-plan="starter" data-price="29">Activate Starter ($29/mo)</a>
         </div>
 
         <div class="card pricing-card featured">
@@ -255,7 +255,7 @@
               <li>Includes Digital Blueprint Pack ($39 value)</li>
             </ul>
           </div>
-          <button class="btn btn-primary checkout-btn" data-plan="pro" data-price="79">Activate Pro ($79/mo)</button>
+          <a class="btn btn-primary checkout-btn" href="https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ" target="_blank" rel="noopener noreferrer" data-plan="pro" data-price="79">Activate Pro ($79/mo)</a>
         </div>
 
         <div class="card pricing-card">
@@ -271,7 +271,7 @@
               <li>Priority Onboarding &amp; Rev-Share Option</li>
             </ul>
           </div>
-          <button class="btn btn-amber checkout-btn" data-plan="dfy" data-price="497">Book DFY Setup ($497)</button>
+          <a class="btn btn-amber checkout-btn" href="https://www.paypal.com/ncp/payment/PLB-PLY4C4BUFB68" target="_blank" rel="noopener noreferrer" data-plan="dfy" data-price="497">Book DFY Setup ($497)</a>
         </div>
       </div>
 
@@ -391,14 +391,14 @@
           <label for="set-openai">OpenAI API Key (Optional BYOK for live AI generation)</label>
           <input id="set-openai" type="password" placeholder="sk-..." />
 
-          <label for="set-starter-url">Starter Checkout URL (Stripe / LemonSqueezy / Gumroad)</label>
-          <input id="set-starter-url" type="url" placeholder="https://buy.stripe.com/..." />
+          <label for="set-starter-url">Starter Checkout URL (PayPal / Stripe / LemonSqueezy / Gumroad)</label>
+          <input id="set-starter-url" type="url" value="https://www.paypal.com/ncp/payment/PLB-N2VWUD4DWTGE" placeholder="https://www.paypal.com/ncp/payment/..." />
 
           <label for="set-pro-url">Pro Checkout URL ($79/mo)</label>
-          <input id="set-pro-url" type="url" placeholder="https://buy.stripe.com/..." />
+          <input id="set-pro-url" type="url" value="https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ" placeholder="https://www.paypal.com/ncp/payment/..." />
 
           <label for="set-dfy-url">DFY Setup Checkout / Booking URL ($497)</label>
-          <input id="set-dfy-url" type="url" placeholder="https://cal.com/... or https://buy.stripe.com/..." />
+          <input id="set-dfy-url" type="url" value="https://www.paypal.com/ncp/payment/PLB-PLY4C4BUFB68" placeholder="https://www.paypal.com/ncp/payment/..." />
 
           <div class="btn-row">
             <button class="btn btn-primary" id="btn-save-settings">Save Configuration</button>
