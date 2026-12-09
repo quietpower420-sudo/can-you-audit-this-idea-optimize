@@ -21,7 +21,7 @@
     const niche = cfg.niche || 'One-Person AI Business';
     const icp = cfg.icp || 'Solo creators & service founders';
     const offer = cfg.offer || 'SoloForge Pro ($79/mo)';
-    const cta = cfg.cta || 'https://your-checkout-link.com/pro';
+    const cta = cfg.cta || 'https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ';
     const tone = cfg.tone || 'direct-roi';
     const angle = pickAngle(niche, cycleNumber);
     const timestamp = new Date().toISOString();

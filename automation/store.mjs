@@ -17,16 +17,16 @@ const DEFAULT_STORE = {
     niche: 'One-Person AI Automation & Faceless Creators',
     icp: 'Solo coaches, agency owners, and side-hustlers making $0-$10k/mo',
     offer: 'SoloForge Pro ($79/mo) + Done-For-You Funnel Setup ($497)',
-    cta: process.env.CHECKOUT_PRO_URL || 'https://your-checkout-link.com/pro',
+    cta: process.env.CHECKOUT_PRO_URL || 'https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ',
     tone: 'direct-roi',
     intervalSeconds: 0
   },
   settings: {
     webhookUrl: process.env.WEBHOOK_URL || '',
     openaiKey: '',
-    starterUrl: process.env.CHECKOUT_STARTER_URL || '',
-    proUrl: process.env.CHECKOUT_PRO_URL || '',
-    dfyUrl: process.env.CHECKOUT_DFY_URL || ''
+    starterUrl: process.env.CHECKOUT_STARTER_URL || 'https://www.paypal.com/ncp/payment/PLB-N2VWUD4DWTGE',
+    proUrl: process.env.CHECKOUT_PRO_URL || 'https://www.paypal.com/ncp/payment/PLB-7VGNJFD6AQMQ',
+    dfyUrl: process.env.CHECKOUT_DFY_URL || 'https://www.paypal.com/ncp/payment/PLB-PLY4C4BUFB68'
   },
   runs: [],
   leads: [],
